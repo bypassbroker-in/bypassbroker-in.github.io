@@ -9,7 +9,7 @@
  */
 const STORE_LINKS = {
   android: 'https://play.google.com/store/apps/details?id=com.bypassbroker.app',
-  ios: null, // e.g. 'https://apps.apple.com/in/app/bypassbroker/id0000000000'
+  ios: 'https://apps.apple.com/in/app/bypassbroker-rent-buy-flat/id6828995211',
 }
 
 document.documentElement.classList.remove('no-js')
