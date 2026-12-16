@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bypassbroker.app",
+      "sha256_cert_fingerprints": [
+        "F7:44:EE:06:48:A1:33:65:6F:B5:A3:06:3E:54:12:31:11:59:AD:81:1D:A7:DF:10:36:CC:A6:79:97:1C:44:12",
+        "94:57:55:0A:23:8B:EC:D6:D5:42:9C:08:EA:B6:E0:25:C2:E1:DA:27:F1:02:AE:5D:66:B3:3D:84:E3:3C:86:65"
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "K87WXSG7LA.com.bypassbroker.app",
+        "appIDs": ["K87WXSG7LA.com.bypassbroker.app"],
+        "paths": ["/property/*"],
+        "components": [{ "/": "/property/*" }]
+      }
+    ]
+  }
+}

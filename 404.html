@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BypassBroker">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Page not found · BypassBroker">
-  <meta property="og:description" content="This page does not exist.">
+  <meta property="og:title" content="BypassBroker · Homes with zero brokerage">
+  <meta property="og:description" content="View this property in the BypassBroker app. Owners and tenants deal directly, no broker.">
   <meta property="og:image" content="https://bypassbroker.in/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -47,14 +47,14 @@
   <main id="main">
     <section class="page-hero">
       <div class="container prose" style="padding:0">
-        <span class="eyebrow">Error 404</span>
-        <h1>We couldn't find that page</h1>
-        <p>It may have moved, or the link may be wrong.</p>
+        <span class="eyebrow" id="nf-eyebrow">Error 404</span>
+        <h1 id="nf-title">We couldn't find that page</h1>
+        <p id="nf-text">It may have moved, or the link may be wrong.</p>
       </div>
     </section>
     <div class="container">
       <article class="prose">
-        <p><a class="btn btn--primary" href="/index.html">Back to home</a></p>
+        <p id="nf-actions"><a class="btn btn--primary" href="/index.html">Back to home</a></p>
       </article>
     </div>
   </main>
@@ -86,6 +86,50 @@
     </div>
   </footer>
 
+  <script>
+    /*
+     * Shared listing links: https://bypassbroker.in/property/<id>
+     *
+     * When the app is installed, iOS (Universal Links) and Android (App Links)
+     * open it straight at the listing and this page never loads. It only
+     * loads when the app is missing, or when the link was opened somewhere
+     * that doesn't hand links to apps (some in-app browsers). This site has
+     * no listings, so send the visitor to the app instead of a 404.
+     */
+    (function () {
+      var match = location.pathname.match(/^\/property\/([0-9a-fA-F-]{36})\/?$/)
+      if (!match) return
+      var id = match[1]
+      var PLAY = 'https://play.google.com/store/apps/details?id=com.bypassbroker.app'
+      var APP_STORE = 'https://apps.apple.com/in/app/bypassbroker-rent-buy-flat/id6828995211'
+      var APP_URL = 'bypassbroker://property/' + id
+      var ua = navigator.userAgent
+      var isAndroid = /Android/i.test(ua)
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+
+      document.title = 'View this property on BypassBroker'
+      document.getElementById('nf-eyebrow').textContent = 'Shared property'
+      document.getElementById('nf-title').textContent = 'Open this property in the BypassBroker app'
+      document.getElementById('nf-text').textContent =
+        'Listings are in the app. Get it free, with zero brokerage, then open the link again to see this property.'
+      document.getElementById('nf-actions').innerHTML =
+        '<a class="btn btn--primary" href="' + APP_URL + '">Open in app</a> ' +
+        '<a class="btn btn--ghost" href="' + PLAY + '">Get it on Google Play</a> ' +
+        '<a class="btn btn--ghost" href="' + APP_STORE + '">Download on the App Store</a>'
+
+      if (isAndroid) {
+        // Opens the app at the listing if it's installed, otherwise Play Store.
+        location.replace('intent://property/' + id +
+          '#Intent;scheme=bypassbroker;package=com.bypassbroker.app;S.browser_fallback_url=' +
+          encodeURIComponent(PLAY) + ';end')
+      } else if (isIOS) {
+        // A Universal Link would already have opened an installed app, so the
+        // app is missing. (A custom-scheme attempt would show Safari's error.)
+        location.replace(APP_STORE)
+      }
+      // Desktop: stay on this page with both store buttons.
+    })()
+  </script>
   <script src="/js/main.js" defer></script>
 </body>
 </html>
